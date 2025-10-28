@@ -1,0 +1,43 @@
+/* Custom Styles for Library Management System */
+
+/* Body font and background */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6; /* Light gray background */
+}
+
+/* Card styling */
+.card {
+    border-radius: 1rem; /* Rounded corners */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #4f46e5;
+    color: white;
+    font-weight: 600;
+}
+.btn-primary:hover {
+    background-color: #4338ca;
+}
+
+/* Table styling */
+.table-zebra tbody tr:nth-child(even) {
+    background-color: #e0e7ff; /* Light purple for zebra stripes */
+}
+
+/* Alerts */
+.alert {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+}
+.alert-error {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}

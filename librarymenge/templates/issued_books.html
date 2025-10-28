@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Issued Books</h1>
+
+<div class="card p-6 shadow-lg bg-white">
+    <table class="table table-zebra w-full">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Book Title</th>
+                <th>Issued To</th>
+                <th>Issue Date</th>
+                <th>Return Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ib in issued %}
+            <tr>
+                <td>{{ ib.id }}</td>
+                <td>{{ ib.title }}</td>
+                <td>{{ ib.username }}</td>
+                <td>{{ ib.issue_date }}</td>
+                <td>{{ ib.return_date or 'Not Returned' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

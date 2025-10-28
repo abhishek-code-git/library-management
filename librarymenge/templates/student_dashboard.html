@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Welcome, {{ username }} 👩‍🎓</h1>
+
+<!-- Available Books -->
+<h2 class="text-2xl font-semibold mb-4">Available Books</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+    {% for book in books %}
+    <div class="card p-4 shadow rounded-lg bg-white">
+        <h2 class="font-bold text-xl">{{ book.title }}</h2>
+        <p class="text-gray-600">Author: {{ book.author }}</p>
+        <p style="margin-bottom: 20px;"class="text-gray-600">Copies: {{ book.copies }}</p>
+        <a style="background-color: rgb(0, 98, 62); padding: 8px ; border-radius: 40px; margin-top: 4px "href="/issue/{{ book.id }}" class="btn btn-primary w-full mt-2">Issue Book</a>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Issued Books -->
+<h2 class="text-2xl font-semibold mb-4">Your Issued Books</h2>
+<div class="card p-6 shadow-lg bg-white">
+    <table class="table table-zebra w-full">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Book Title</th>
+                <th>Issue Date</th>
+                <th>Return</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ib in issued_books %}
+            <tr>
+                <td>{{ ib.id }}</td>
+                <td>{{ ib.title }}</td>
+                <td>{{ ib.issue_date }}</td>
+                <td>
+                    {% if not ib.return_date %}
+                    <a href="/return/{{ ib.id }}" class="btn btn-sm btn-secondary">Return</a>
+                    {% else %}
+                    ✅ Returned
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
